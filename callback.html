@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bağlantı onayı · annecigpt</title>
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#F4F1FF;color:#231C16;line-height:1.6}
+main{max-width:560px;margin:48px auto;padding:0 20px}
+.card{background:#fff;border-radius:20px;padding:28px}
+h1{margin-top:0;font-size:1.4rem;color:#1F1640}
+textarea{width:100%;box-sizing:border-box;height:140px;font-family:ui-monospace,Menlo,monospace;font-size:13px;border:1px solid #CFC7F5;border-radius:12px;padding:12px}
+button{margin-top:14px;width:100%;min-height:48px;border:0;border-radius:12px;background:#5B3FD9;color:#fff;font-size:1rem;font-weight:600}
+.err{color:#B3261E}
+</style>
+</head>
+<body>
+<main>
+<div class="card">
+<h1 id="title">İzin verildi</h1>
+<p id="msg">Aşağıdaki adresi kopyalayıp Claude Code'a yapıştırın.</p>
+<textarea id="url" readonly></textarea>
+<button id="copy" type="button">Adresi kopyala</button>
+</div>
+</main>
+<script>
+var u=document.getElementById('url');u.value=location.href;
+var q=new URLSearchParams(location.search);
+if(q.get('error')){document.getElementById('title').textContent='İzin verilmedi';document.getElementById('msg').className='err';document.getElementById('msg').textContent='TikTok bir hata döndürdü: '+q.get('error')+'. Yine de adresi Claude Code\'a yapıştırabilirsiniz.';}
+document.getElementById('copy').onclick=function(){u.select();try{navigator.clipboard.writeText(u.value).then(function(){document.getElementById('copy').textContent='Kopyalandı';});}catch(e){document.execCommand('copy');document.getElementById('copy').textContent='Kopyalandı';}};
+</script>
+</body>
+</html>
